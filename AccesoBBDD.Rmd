@@ -1,0 +1,55 @@
+---
+title: "Acceso a BBDD"
+author: "Marcelino Martínez Sober"
+date: "2024-02-20"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+rm(list=ls()) 
+
+library(RMySQL)
+
+#Conexión
+mysqlconnection = dbConnect(RMySQL::MySQL(), dbname='employees', host='oceano.uv.es', port=3306, user='datamecum',password='ford')
+#Información
+dbGetInfo(mysqlconnection)
+# Tablas contenidas en la BBDD
+dbListTables(mysqlconnection)
+# Descarga de tablas --> data.frame
+salarios<-dbReadTable(mysqlconnection,name = 'salaries')
+empleados<-dbReadTable(mysqlconnection,name = 'employees')
+
+# Realizamos una consulta SQL en la BBDD (sin descargar)
+result <- dbSendQuery(mysqlconnection, "select * from employees")
+# Descargamos los n (5) elementos resultantes de la consulta
+data.frame <- dbFetch(result, n = 5)
+# Librera y finaliza la consulta
+dbClearResult(result)
+```
+Otras consultas
+```{r}
+#Otro ejemplo:
+mysqlconnection = dbConnect(RMySQL::MySQL(), dbname='employees', host='oceano.uv.es', port=3306, user='datamecum',password='ford')
+
+result = dbSendQuery(mysqlconnection, "select * from employees where gender = 'F'")
+data.frame = dbFetch(result, n = 25)
+
+#Otro ejemplo:
+#Consulta y descarga simultánea:
+#Podemos ir haciendo consultas sucesivas
+a<-dbGetQuery(mysqlconnection,statement = "select * from employees where gender = 'F'and emp_no < 10100")
+
+# otra consultas
+b<-dbGetQuery(mysqlconnection,statement = "select * from employees where gender = 'M'and emp_no < 10100")
+
+# al finalizar cerramos la conexion con la BBDD
+# Al acabar cerramos la conexión con la BBDD
+dbDisconnect(mysqlconnection)
+```
+
+

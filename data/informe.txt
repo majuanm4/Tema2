@@ -1,0 +1,8 @@
+Encabezado: Informe de Ventas
+Fecha: 2024
+================
+Producto A: 1500 unidades
+Producto B: 2300 unidades
+Producto C: 890 unidades
+================
+Total: 4690 unidades
